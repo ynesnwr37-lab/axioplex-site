@@ -319,7 +319,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 <h1>See musculoskeletal risk before the pain starts</h1>
 <p class="lead">Axioplex is a sovereign AI engine that detects early injury risk from a short phone scan. On-device inference, zero image egress, and in-country data residency on sovereign infrastructure.</p>
 <div class="btns"><a class="btn p" href="#roi">Estimate your savings &middot; 30&nbsp;s</a><a class="btn s" href="#explainer">Watch how it works</a><a class="btn s" href="#contact">Contact us</a></div>
-<div class="facts"><div><b>Any phone</b>iPhone and Android, no hardware</div><div><b>No video</b>processed on the device</div><div><b>In-country</b>sovereign hosting</div></div>
+<div class="facts"><div><b>Any phone</b>iPhone and Android, no hardware</div><div><b>No video</b>leaves the device</div><div><b>In-country</b>sovereign hosting</div></div>
 </div>
 <svg class="scan" viewBox="0 0 520 520" role="img" aria-label="A phone scan showing a person's skeletal keypoints, with the right knee flagged amber for asymmetry">
 <defs>
@@ -423,7 +423,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 <rect x="140" y="52" width="260" height="12" rx="6" fill="#23306b"/><rect x="140" y="52" width="140" height="12" rx="6" fill="#f2a93b"/><text x="410" y="63" font-size="15" fill="#f2a93b" font-weight="700">54%</text>
 <text x="580" y="40" font-size="15" fill="#aab4d6">After calibration</text>
 <rect x="580" y="52" width="260" height="12" rx="6" fill="#23306b"/><rect class="grow" x="580" y="52" width="237" height="12" rx="6" fill="#2fbf71"/><text x="850" y="63" font-size="15" fill="#2fbf71" font-weight="700">91%</text>
-<text x="480" y="528" font-size="14" fill="#8f9bc4" text-anchor="middle">Illustrative values · calibration validated in the attire study (Abaya, Thobe, Ghutra)</text></g>
+<text x="480" y="528" font-size="14" fill="#8f9bc4" text-anchor="middle">Illustrative values · calibration to be validated in the attire study (Abaya, Thobe, Ghutra)</text></g>
 </g>
 <g class="scene" data-c="The phone turns the movement into skeletal keypoints. The video frames are destroyed on the device.">
 <g transform="translate(140,170)"><g class="fr"><rect x="0" y="0" width="90" height="120" rx="8" fill="#2c3b80"/><rect x="20" y="20" width="90" height="120" rx="8" fill="#3a4a96"/><rect x="40" y="40" width="90" height="120" rx="8" fill="#4a5aa8"/></g><text x="65" y="200" font-family="Inter,sans-serif" font-size="18" fill="#ef5b4c" text-anchor="middle" font-weight="700">Frames destroyed</text></g>
@@ -528,7 +528,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 <div class="met" id="lmet"></div>
 <p class="note" style="margin:0 0 14px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea8ff;margin-right:6px"></span>Confident keypoint &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:2px dashed #9aa3c7;margin:0 6px 0 10px"></span>Uncertain detection &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#f2a93b;margin:0 6px 0 10px"></span>Flagged by a clinical rule</p>
 <button type="button" id="lpp">Pause</button>
-<p class="note">Angles are computed live from the extracted keypoints, frame by frame. They show the principle, not a clinical measurement. Our clinical rules flag a leg when the left–right knee difference goes above our clinical threshold over the set. The real clients stay symmetric (about 1° and 3°, green); the second screen replays the same movement with one knee changed to bend less, so you can see the rule flag it in amber. Side-view exercises use a second rule on trunk or thigh swing; their second screen adds a simulated swing. The rule only applies to symmetric exercises: in the cable pull the client stands with one foot forward, so a large knee difference is normal there. Detection confidence is shown live and doubtful points are marked. Confidence alone is not enough, though: in one of our side-view clips, filmed too close, the model placed a leg on the arm and kettlebell with high confidence. That is why Axioplex adds guided capture and plausibility checks on top of the model.</p>
+<p class="note">Angles are computed live from the extracted keypoints, frame by frame. They show the principle, not a clinical measurement. Our clinical rules flag a leg when the left–right knee difference goes above our clinical threshold over the set. The real clients stay symmetric (about 1° and 3°, green); the second screen replays the same movement with one knee changed to bend less, so you can see the rule flag it in amber. The thresholds used in this demo are illustrative; Axioplex&#8217;s clinical values are not published. Side-view exercises use a second rule on trunk or thigh swing; their second screen adds a simulated swing. The rule only applies to symmetric exercises: in the cable pull the client stands with one foot forward, so a large knee difference is normal there. Detection confidence is shown live and doubtful points are marked. Confidence alone is not enough, though: in one of our side-view clips, filmed too close, the model placed a leg on the arm and kettlebell with high confidence. That is why Axioplex adds guided capture and plausibility checks on top of the model.</p>
 </div>
 </div>
 <h3 class="lyh">Axioplex layers on this clip</h3>
@@ -858,7 +858,7 @@ function thigh(f){const h=mid(f,11,12),k=mid(f,13,14);return Math.abs(Math.atan2
 function conf(f){let t=0;for(let j=5;j<17;j++)t+=C(f,j);return t/12*100}
 function rng(a){const v=a.slice().sort((x,y)=>x-y);return v[Math.floor(.9*(v.length-1))]-v[Math.floor(.1*(v.length-1))]}
 function rotJ(f,g,js,c,a){for(const j of js){const q=R(f,j),x=q[0]-c[0],y=q[1]-c[1];g[j]=(c[0]+x*Math.cos(a)-y*Math.sin(a))/360;g[j+17]=(c[1]+x*Math.sin(a)+y*Math.cos(a))/640}}
-const RU={squat:{t:'knee',thr:6,side:'Right',j:[12,14,16]},hinge:{t:'knee',thr:6,side:'Left',j:[11,13,15]},
+/* Illustrative demo thresholds only: not Axioplex clinical rules. */ const RU={squat:{t:'knee',thr:6,side:'Right',j:[12,14,16]},hinge:{t:'knee',thr:6,side:'Left',j:[11,13,15]},
 row:{t:'swing',thr:13,name:'Trunk swing',m:lean,part:'trunk',plan:'Amber plan opened (example): chest-supported row 3 × 12 at lighter load, scapular retraction drill, rescan Tuesday and Friday'},
 crunch:{t:'swing',thr:13,name:'Thigh swing',m:thigh,part:'thigh',plan:'Amber plan opened (example): kneeling cable crunch with hips locked 3 × 10, dead bug 3 × 8, rescan Tuesday and Friday'}};
 for(const n in RU){const c=RU[n];if(c.t==='knee'){D[n+'_s']=D[n].map(f=>{const g=f.slice();const[hp,kn,an]=c.j;const K=R(f,kn),A=R(f,an);const th=ang(f,hp,kn,an);const tg=Math.min(179,th+0.8*(180-th));const dl=(tg-th)*Math.PI/180;const v=[A[0]-K[0],A[1]-K[1]];const rot=a=>[K[0]+v[0]*Math.cos(a)-v[1]*Math.sin(a),K[1]+v[0]*Math.sin(a)+v[1]*Math.cos(a)];const put=q=>{g[an]=q[0]/360;g[an+17]=q[1]/640};put(rot(dl));const a1=ang(g,hp,kn,an);put(rot(-dl));const a2=ang(g,hp,kn,an);if(Math.abs(a1-tg)<Math.abs(a2-tg))put(rot(dl));return g})}
@@ -1157,7 +1157,7 @@ const sv=document.getElementById('tsv'),met=document.getElementById('tmet'),pth=
 const AMB='#f2a93b',BL='#8ea8ff',PX=5.5;
 const C=(a,b)=>Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)));
 // modes: widths in cm (front, side) for R (viewer-left) and L (viewer-right)
-const MODES=[
+/* Illustrative demo thresholds only: not Axioplex clinical rules. */ const MODES=[
  {name:'thigh',y:290,R:[14.8,16.4],L:[16.0,17.5],lid:[49.9,53.4],part:'Thigh',thr:2,unit:'cm',
   path:['a','Amber · pain-free','Quadriceps strengthening','A strengthening programme for the right quadriceps from the clinical exercise library, with a re-scan every two weeks to track the gap closing.']},
  {name:'knee',y:400,R:[12.4,13.2],L:[11.0,11.6],lid:[40.6,36.1],part:'Knee',thr:2,unit:'cm',trend:'−1.0 cm in 7 days',
