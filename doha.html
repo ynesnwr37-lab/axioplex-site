@@ -163,7 +163,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 @keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 .kp{transform-box:fill-box;transform-origin:center}
 .scene.on .fr{animation:frx 1.4s ease .3s both}
-@keyframes frx{from{opacity:1}to{opacity:.12}}
+@keyframes frx{from{opacity:1}to{opacity:.9}}
 .scene.on .packet{animation:fly 2.6s cubic-bezier(.5,0,.3,1) .2s infinite}
 @keyframes fly{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{transform:translate(400px,0);opacity:1}100%{transform:translate(400px,0);opacity:0}}
 .scene.on .grow{animation:grow .8s ease .4s both}
@@ -425,8 +425,8 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 <rect x="580" y="52" width="260" height="12" rx="6" fill="#23306b"/><rect class="grow" x="580" y="52" width="237" height="12" rx="6" fill="#2fbf71"/><text x="850" y="63" font-size="15" fill="#2fbf71" font-weight="700">91%</text>
 <text x="480" y="528" font-size="14" fill="#8f9bc4" text-anchor="middle">Illustrative values · calibration to be validated in the attire study (Abaya, Thobe, Ghutra)</text></g>
 </g>
-<g class="scene" data-c="The phone turns the movement into skeletal keypoints. The video frames are destroyed on the device.">
-<g transform="translate(140,170)"><g class="fr"><rect x="0" y="0" width="90" height="120" rx="8" fill="#2c3b80"/><rect x="20" y="20" width="90" height="120" rx="8" fill="#3a4a96"/><rect x="40" y="40" width="90" height="120" rx="8" fill="#4a5aa8"/></g><text x="65" y="200" font-family="Inter,sans-serif" font-size="18" fill="#ef5b4c" text-anchor="middle" font-weight="700">Frames destroyed</text></g>
+<g class="scene" data-c="The phone turns the movement into skeletal keypoints. Only keypoints leave the phone; the video stays on the device.">
+<g transform="translate(140,170)"><g class="fr"><rect x="0" y="0" width="90" height="120" rx="8" fill="#2c3b80"/><rect x="20" y="20" width="90" height="120" rx="8" fill="#3a4a96"/><rect x="40" y="40" width="90" height="120" rx="8" fill="#4a5aa8"/></g><text x="65" y="200" font-family="Inter,sans-serif" font-size="18" fill="#8ea8ff" text-anchor="middle" font-weight="700">Stays on phone</text></g>
 <path d="M330 270 H470" stroke="#8ea8ff" stroke-width="3" stroke-dasharray="8 8"/><path d="M462 262 L474 270 L462 278" fill="none" stroke="#8ea8ff" stroke-width="3"/>
 <g transform="translate(660,290)"><use href="#sk"/><g fill="#fff"><circle class="kp" cx="-36" cy="-104" r="7" style="animation-delay:.1s"/><circle class="kp" cx="36" cy="-104" r="7" style="animation-delay:.2s"/><circle class="kp" cx="-48" cy="-40" r="7" style="animation-delay:.3s"/><circle class="kp" cx="48" cy="-40" r="7" style="animation-delay:.4s"/><circle class="kp" cx="-24" cy="6" r="7" style="animation-delay:.5s"/><circle class="kp" cx="24" cy="6" r="7" style="animation-delay:.6s"/><circle class="kp" cx="-32" cy="96" r="7" style="animation-delay:.7s"/><circle class="kp" cx="40" cy="92" r="7" style="animation-delay:.8s"/><circle class="kp" cx="-30" cy="180" r="7" style="animation-delay:.9s"/><circle class="kp" cx="32" cy="180" r="7" style="animation-delay:1s"/></g></g>
 <text x="480" y="500" font-family="Inter,sans-serif" font-size="20" fill="#aab4d6" text-anchor="middle">Body landmarks computed on the phone, frame by frame</text>
@@ -515,7 +515,7 @@ summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 <h2>Real movement, real skeleton</h2>
 <p class="intro">These skeletons were extracted from six real training sessions in our clinic, front and side views, filmed with client consent. A pose-estimation model turned each video into body landmarks, frame by frame; the people themselves are not shown, only their movement, exactly as Axioplex keeps it.</p>
 <div class="live">
-<div><div class="screens" id="lscr"><div class="screen"><span class="tag" id="ltag">Real client</span><svg id="lsv" viewBox="0 0 360 640" role="img" aria-label="Animated skeleton extracted from a real exercise video"></svg></div><div class="screen" id="lcmp"><span class="tag tagA" id="ltag2">Simulated asymmetry</span><svg id="lsv2" viewBox="0 0 360 640" role="img" aria-label="The same skeleton with a simulated knee asymmetry, flagged amber"></svg></div></div><div class="seenote"><div><b>You</b><span>see yourself on your phone, live camera with the skeleton on top, like a mirror. The video never leaves the device and is never saved.</span></div><div><b>Everyone else</b><span>(clinician, employer, Axioplex) sees only this skeleton and its angles. No face, no body, no clothing, abaya included.</span></div></div></div>
+<div><div class="screens" id="lscr"><div class="screen"><span class="tag" id="ltag">Real client</span><svg id="lsv" viewBox="0 0 360 640" role="img" aria-label="Animated skeleton extracted from a real exercise video"></svg></div><div class="screen" id="lcmp"><span class="tag tagA" id="ltag2">Simulated asymmetry</span><svg id="lsv2" viewBox="0 0 360 640" role="img" aria-label="The same skeleton with a simulated knee asymmetry, flagged amber"></svg></div></div><div class="seenote"><div><b>You</b><span>see yourself on your phone, live camera with the skeleton on top, like a mirror. The video never leaves the device: it stays on your phone, for you only.</span></div><div><b>Everyone else</b><span>(clinician, employer, Axioplex) sees only this skeleton and its angles. No face, no body, no clothing, abaya included.</span></div></div></div>
 <div>
 <div class="tabs" id="ltabs">
 <button type="button" data-k="squat" aria-pressed="true">Kettlebell squat</button>
