@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; font-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Axioplex · Layer 1 · On-device capture</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Axioplex <span>· Layer 1 · On-device capture</span></div>
+  <div class="badge" id="badge"><span class="dot"></span>On-device · Video frames saved: 0 · Video frames sent: 0</div>
+</header>
+
+<section id="start" class="start">
+  <h1>Live body scan on this phone</h1>
+  <p>The camera image is processed on this device and discarded immediately. Only body keypoints (coordinates) are computed. No video or image is saved or sent.</p>
+  <button id="btnStart" class="primary" type="button">Start camera</button>
+  <p class="err" id="startErr" role="alert" hidden></p>
+  <p class="small">Best results: phone on a tripod at hip height, 3–4 m away, main 1× lens, fitted clothing, good light.</p>
+</section>
+
+<main id="app" class="app" hidden>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="overlay"></canvas>
+      <div class="hint" id="hint" hidden></div>
+      <div class="holdring" id="holdring" hidden><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="prog" id="holdprog"/></svg><span id="holdtxt">Hold still…</span></div>
+      <div class="loading" id="loading">Loading the on-device pose engine…</div>
+    </div>
+    <div class="quality" id="quality">
+      <span class="q" id="qFrame">Framing</span><span class="q" id="qDist">Distance</span><span class="q" id="qLight">Light</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="seg" id="segView" role="group" aria-label="View">
+      <button type="button" data-v="front" class="on">Front</button><button type="button" data-v="left">Left side</button><button type="button" data-v="right">Right side</button><button type="button" data-v="back">Back</button>
+    </div>
+    <div class="row">
+      <div class="seg" id="segMode" role="group" aria-label="Mode">
+        <button type="button" data-m="movement" class="on">Movement</button><button type="button" data-m="hold">Hold</button>
+      </div>
+      <div class="seg" id="segDim" role="group" aria-label="2D or 3D">
+        <button type="button" data-d="2d" class="on">2D</button><button type="button" data-d="3d">3D</button>
+      </div>
+      <button type="button" id="btnFreeze" class="ghost">Freeze</button>
+      <button type="button" id="btnFlip" class="ghost">Switch camera</button>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="reps" id="repsBox" hidden><span>Repetitions</span><b id="reps">0</b></div>
+    <div id="measures" class="measures"></div>
+    <div class="holds" id="holdsBox" hidden>
+      <h3>Measured holds</h3>
+      <table><thead><tr><th>Time</th><th>View</th><th>Joint</th><th>Value</th><th>Spread</th></tr></thead><tbody id="holdsBody"></tbody></table>
+    </div>
+  </section>
+
+  <details class="tech" id="tech">
+    <summary>Show technical panel</summary>
+    <div class="techgrid">
+      <div><span>Engine</span><b id="tEngine">—</b></div>
+      <div><span>FPS</span><b id="tFps">—</b></div>
+      <div><span>One frame</span><b id="tKb">—</b></div>
+      <div><span>Per second</span><b id="tKbs">—</b></div>
+    </div>
+    <label class="sel">Model <select id="selModel"><option value="auto">Auto</option><option value="heavy">Heavy</option><option value="full">Full</option><option value="lite">Lite</option></select></label>
+    <div class="row">
+      <button type="button" id="btnCapture" class="ghost">Start capture</button>
+      <button type="button" id="btnExport" class="ghost" disabled>Export keypoints</button>
+      <span class="small" id="capInfo">No keypoints captured</span>
+    </div>
+    <p class="small">Live keypoints of the current frame (this is all that would ever leave the phone):</p>
+    <pre id="json">—</pre>
+  </details>
+</main>
+
+<footer class="foot">Proof of concept · not a medical device · no diagnosis · axioplextech.com</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
