@@ -7,7 +7,7 @@
 
 import { FilesetResolver, PoseLandmarker } from './vision_bundle.mjs';
 
-export const ENGINE_VERSION = 'tasks-vision 1.2.3';
+export const ENGINE_VERSION = 'on-device engine 1.0';
 
 // Model files served from this folder. HEAVY is split in two parts to stay under 25 MB per file.
 export const MODELS = {
