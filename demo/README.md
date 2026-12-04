@@ -106,8 +106,8 @@ The browser itself blocks any connection to another website. Changes from a full
 
 ### One change to the pose library: usage logging disabled
 
-The library (`@mediapipe/tasks-vision 1.2.3`, Apache 2.0) contains a usage logger that sends statistics to
-`odml.pa.googleapis.com` every 60 seconds, with no option to turn it off. The security policy already blocks it,
+The open-source pose library (Apache 2.0) contains a usage logger that sends statistics to its vendor's
+server every 60 seconds, with no option to turn it off. The security policy already blocks it,
 but to avoid even the attempt, our copy of `vision_bundle.mjs` disables that logger (its timer is not started and
 its `flush` does nothing). This is the only change to the library.
 
@@ -170,7 +170,7 @@ Summary: % of measures within ±5° = ____ · mean absolute error = ____° (n = 
 | `engine.js` | Pose engine adapter (the only engine-specific file) |
 | `geometry.js` | Angles, left/right rules, view checks (pure functions, unit-tested) |
 | `filters.js` | Glitch filter, smoothing, freeze, hold detection, repetition counter (unit-tested) |
-| `vision_bundle.mjs`, `vision_wasm_internal.js`, `vision_wasm_internal.wasm` | Pose engine, `@mediapipe/tasks-vision 1.2.3`, self-hosted |
+| `vision_bundle.mjs`, `vision_wasm_internal.js`, `vision_wasm_internal.wasm` | Open-source pose engine (Apache 2.0), self-hosted; see THIRD-PARTY-NOTICES.txt |
 | `pose_landmarker_heavy.part0/.part1`, `pose_landmarker_full.task`, `pose_landmarker_lite.task` | Pose models (self-hosted) |
 | `models.json` | List of the models present |
 | `inter-latin-400/600-normal.woff2` | Inter font (self-hosted, SIL Open Font License) |
