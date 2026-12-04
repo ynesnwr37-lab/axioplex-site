@@ -1,0 +1,12 @@
+Third-party software in this folder
+
+vision_bundle.mjs, vision_wasm_internal.js, vision_wasm_internal.wasm and the pose model files
+(pose_landmarker_*.task, pose_landmarker_heavy.part0/.part1)
+  Source: @mediapipe/tasks-vision 1.2.3 and its pose models, by Google LLC
+  Licence: Apache License, Version 2.0 - https://www.apache.org/licenses/LICENSE-2.0
+  Modified: in vision_bundle.mjs the built-in usage logger is disabled (its timer is not started
+  and its flush does nothing). No other change.
+
+inter-latin-400-normal.woff2, inter-latin-600-normal.woff2
+  Source: Inter typeface, by Rasmus Andersson
+  Licence: SIL Open Font License 1.1 - https://openfontlicense.org
